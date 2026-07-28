@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Bee 🐝</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="stars"></div>
+  <div id="moon"></div>
+  <div id="bee">🐝</div>
+
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="mute-btn">🔊</button>
+
+  <div class="chat-notification" id="chat-notification">
+    <span class="chat-emoji">🐝</span>
+    <div class="chat-text">
+      <strong>Bee</strong>
+      <p>Hey...</p>
+    </div>
+  </div>
+
+  <section class="chapter active" id="chapter-0">
+    <h1 class="fade-in">Hey Bee 🐝</h1>
+    <p class="fade-in"><span id="typewriter"></span></p>
+    <button class="next-btn show">↓ Continue</button>
+  </section>
+
+  <section class="chapter" id="chapter-1">
+    <div class="glass-card">
+      <p class="story-line">Humari shuruaat kaafi normal thi — Instagram pe 📱, do ajnabi jaise jo bas achanak mil gaye. 🌌</p>
+      <p class="story-line">Shuru mein aap bas ek aur person thi jinse kabhi kabhi baat ho jaati thi.</p>
+      <p class="story-line">Par pata nahi kab, un random messages aur late replies ke beech, aapke reply ka wait karna acha lagne laga. ✨</p>
+    </div>
+    <button class="next-btn">↓ Continue</button>
+  </section>
+
+  <section class="chapter" id="chapter-2">
+    <div class="glass-card">
+      <p class="story-line">Koi ek bada moment nahi tha jisne sab kuch badal diya. 🌙</p>
+      <p class="story-line">Chhoti chhoti baatein thi — aapka hasna 😊, wo random messages jo aap achanak bhej deti thi, aur dheere dheere aap meri daily thoughts ka hissa banti gayi.</p>
+      <p class="story-line">Pata hi nahi chala kab ye sab hua. Bas ek din realize hua ki ho chuka hai. 🐝💫</p>
+    </div>
+    <button class="next-btn">↓ Continue</button>
+  </section>
+
+  <section class="chapter" id="chapter-3">
+    <div class="glass-card">
+      <p class="story-line">Kuch aur kehne se pehle, ek baat kehni thi. 🤍</p>
+      <p class="story-line">Agar maine kabhi aapko hurt kiya, uncomfortable feel karaya, ya kuch galat tarike se handle kiya — I'm truly sorry. 🙏</p>
+      <p class="story-line">Peeche dekhta hoon toh kuch moments the jaha main better ho sakta tha.</p>
+      <p class="story-line">Past ko change toh nahi kar sakta, par uski responsibility zaroor le sakta hoon. 💫</p>
+    </div>
+    <button class="next-btn">↓ Continue</button>
+  </section>
+
+  <section class="chapter dark-pause" id="chapter-pause">
+    <p class="pause-text" id="pause-text"></p>
+    <button class="next-btn" id="pause-continue">↓ Continue</button>
+  </section>
+
+  <section class="chapter" id="chapter-4">
+    <div class="glass-card">
+      <p class="story-line">Shayad maine pehle bhi "I love you" bola ho, aise moments mein jo us waqt bade lag rahe the.</p>
+      <p class="story-line">Par is baar thoda alag hai. 🌌</p>
+      <p class="story-line">Is baar main isliye nahi bol raha kyunki dil zor se dhadak raha hai.</p>
+      <p class="story-line">Main isliye bol raha hoon kyunki un saari chhoti baaton aur quiet moments ke baad, jo somehow mere din ka best part ban gaye the, ab mujhe samajh aa gaya hai ki mera dil kya kehna chah raha tha. 💛</p>
+      <p class="story-line">I love you, Bee. 🐝❤️</p>
+    </div>
+    <button class="next-btn">↓ Continue</button>
+  </section>
+
+  <section class="chapter" id="chapter-5">
+    <div class="glass-card">
+      <p class="story-line">Ek baat clear karni thi. 🙏</p>
+      <p class="story-line">Ye aapko kuch feel karne ke liye force nahi kar raha.</p>
+      <p class="story-line">Mujhe koi answer expect nahi hai, aur agar aap nahi chahti toh main hamare beech kuch bhi change nahi karna chahta.</p>
+      <p class="story-line">Bas ye baat apne tak nahi rakhni thi. Aapko sach pata hona chahiye tha, chahe kitna bhi simple kyun na ho. 🤍</p>
+    </div>
+    <button class="next-btn">↓ Continue</button>
+  </section>
+
+  <section class="chapter" id="chapter-6">
+    <div id="fireflies" class="fireflies"></div>
+    <div class="glass-card">
+      <p class="story-line">Aapka answer chahe kuch bhi ho — 🌙</p>
+      <p class="story-line">Aaj ke baad jo bhi ho, main grateful hoon ki hamare raaste cross hue.</p>
+      <p class="story-line">Aapse milna un quiet moments mein se ek ban gaya jise main hamesha yaad rakhunga. 🐝✨</p>
+    </div>
+    <p class="closing-line" id="closing-line">Agar itni door tak padh liya... sunne ke liye thank you. 🤍🙏</p>
+    <button class="replay-btn" id="replay-btn">Hamari kahani phir se 🐝</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+/* Star background */
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: transparent;
+}
+
+.star {
+  position: absolute;
+  background-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Moon */
+#moon {
+  position: fixed;
+  top: 8%;
+  right: 15%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 35% 35%, #fff9e6, #f5d67b 60%, #d9b25c 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 40px 10px rgba(245, 214, 123, 0.5);
+  z-index: -1;
+  animation: floatMoon 6s ease-in-out infinite;
+}
+
+@keyframes floatMoon {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Bee */
+#bee {
+  position: fixed;
+  top: 40%;
+  left: -10%;
+  font-size: 1.8rem;
+  z-index: 0;
+  animation: flyBee 12s linear infinite;
+}
+
+@keyframes flyBee {
+  0% { left: -10%; transform: translateY(0px); }
+  25% { transform: translateY(-30px); }
+  50% { transform: translateY(10px); }
+  75% { transform: translateY(-20px); }
+  100% { left: 110%; transform: translateY(0px); }
+}
+
+/* Chapters (full-screen slides) */
+.chapter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.chapter.active {
+  display: flex;
+  opacity: 1;
+}
+
+#chapter-0 h1 {
+  font-size: 2.5rem;
+  color: #f5d67b;
+  margin-bottom: 10px;
+}
+
+#chapter-0 p {
+  font-size: 1.1rem;
+  color: #eeeeee;
+}
+
+/* Fade-in effect for landing text */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 2s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 35px 25px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* Story lines (reveal one by one) */
+.story-line {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  color: #eeeeee;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.story-line:last-child { margin-bottom: 0; }
+
+.story-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Next button */
+.next-btn {
+  margin-top: 30px;
+  padding: 12px 28px;
+  background: transparent;
+  border: 1px solid #f5d67b;
+  color: #f5d67b;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease, background 0.3s ease, color 0.3s ease;
+  z-index: 2;
+}
+
+.next-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.next-btn:active {
+  background: #f5d67b;
+  color: #000000;
+}
+
+/* Closing line (final chapter only) */
+.closing-line {
+  margin-top: 40px;
+  font-size: 0.95rem;
+  color: #cccccc;
+  opacity: 0;
+  transition: opacity 2s ease;
+  z-index: 2;
+}
+
+.closing-line.visible { opacity: 1; }
+
+/* Replay button (final chapter only) */
+.replay-btn {
+  margin-top: 20px;
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid rgba(245, 214, 123, 0.5);
+  color: rgba(245, 214, 123, 0.8);
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  border-radius: 30px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease, background 0.3s ease, color 0.3s ease;
+  z-index: 2;
+}
+
+.replay-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.replay-btn:active {
+  background: rgba(245, 214, 123, 0.8);
+  color: #000000;
+}
+
+/* Mute button */
+#mute-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 214, 123, 0.4);
+  border-radius: 50%;
+  color: #f5d67b;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Confession pause chapter */
+.dark-pause {
+  background: rgba(0, 0, 0, 0);
+  animation: darkenPause 2s ease forwards;
+}
+
+@keyframes darkenPause {
+  to { background: rgba(0, 0, 0, 0.75); }
+}
+
+.pause-text {
+  color: #f5d67b;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  max-width: 320px;
+  font-style: italic;
+}
+
+/* Chat notification */
+.chat-notification {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(245, 214, 123, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 10px 16px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.chat-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chat-emoji { font-size: 1.3rem; }
+
+.chat-text strong {
+  color: #f5d67b;
+  font-size: 0.85rem;
+  display: block;
+}
+
+.chat-text p {
+  color: #eeeeee;
+  font-size: 0.85rem;
+}
+
+/* Fireflies (final chapter only) */
+.fireflies {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #f5d67b;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 8px 3px rgba(245, 214, 123, 0.6);
+  animation: fireflyFloat 9s ease-in-out infinite;
+}
+
+@keyframes fireflyFloat {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 0.8; }
+  50% { transform: translate(12px, -22px); opacity: 1; }
+  80% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(-10px, 12px); }
+}
